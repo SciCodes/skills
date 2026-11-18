@@ -8,6 +8,11 @@ license: Apache-2.0
 
 Experimental; the rubric is an assessment interpretation pending SciCodes review. Produces member-review drafts only.
 
+For an interactive walkthrough without installing this skill, see the
+[standalone guided audit prompt](https://github.com/SciCodes/skills/blob/main/prompts/scicodes-guided-audit.md).
+It teaches from the paper using a recorded revision of this rubric as its
+checklist, with agreed addenda tracked separately and scoring optional.
+
 ## Inputs
 
 - Required: a registry or repository URL, including a collection URL. This suffices to begin.

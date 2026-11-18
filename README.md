@@ -20,6 +20,47 @@ The agent infers the resource name and scope, then follows relevant service-wide
 
 Assumptions: the agent can browse public web pages (otherwise it assesses only evidence you supply and says current public evidence was not verified) and can write to a working directory (otherwise it returns the three outputs inline).
 
+### Guided self-assessment without skill installation
+
+Copy the [tutor prompt](prompts/scicodes-guided-audit.md)
+into a chat to begin an interactive, systematic audit. It teaches one practice
+at a time, tracks every criterion, and produces a portable checkpoint for
+continuing in a later session. Paste the checkpoint with the prompt to resume.
+Save checkpoints yourself; the prompt does not provide automatic persistence.
+
+The prompt directly references Garijo et al. (2022),
+[*Nine best practices for research software registries and repositories*](https://doi.org/10.7717/peerj-cs.1023).
+It tries the DOI, publisher, and PMC copy before requesting supplied full text.
+It also loads the versioned assessment rubric as its canonical checklist,
+preserving stable IDs without requiring skill installation. It asks whether the
+maintainer wants an addendum included, checking proposed documents when needed.
+Restricted evidence may need to be supplied again through an authorized channel.
+
+The tutor uses the experimental rubric's interpretations, consulting the paper
+when something appears inconsistent. It records a commit if exposed, otherwise
+the rubric version and access date with an unpinned-revision note; no digest is
+required. Findings are qualitative; scoring levels and weights are ignored
+unless a scored assessment is requested. Numerical scoring and formal artifacts
+require the full skill workflow from the recorded rubric revision.
+Addenda stay outside scored results until
+the selected rubric covers them. Checkpoints are working records, not validated
+assessment JSON.
+
+The prompt also links to the latest assessment skill and the installation
+instructions below. Installation is optional; new formal assessments record
+the rubric version actually used. A checkpoint is offered at practice boundaries
+and printed on pause, request, or completion; resumed audits preserve prior
+findings and flag source changes.
+
+The prompt has not yet been validated through an end-to-end guided audit or
+cross-session resumption.
+
+For a first trial, supply the URL up front and check that the first turn stays
+short, each Record entry is one line of text, and resuming from a pasted
+checkpoint reproduces the ledger without re-deriving decisions. Also try
+blocked source access and pausing mid-practice. Confirm that uncertain evidence
+stays unknown.
+
 ### Installation
 
 [OMF Skill installation instructions](https://github.com/openmodelingfoundation/skills/blob/main/docs/install.md).
