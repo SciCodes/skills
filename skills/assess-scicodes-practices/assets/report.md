@@ -1,6 +1,6 @@
 # SciCodes practices assessment: {{member_name}}
 
-> **Member-review draft. Experimental.** Not a certification or ranking. Practice results follow the ordered rules in the skill's `rubric.yaml`. Passing structural validation does not establish that findings are correct.
+> **Member-review draft. Experimental.** Not a certification or ranking. Practice results follow the ordered rules in the skill's `scoring.yaml`. Passing structural validation does not establish that findings are correct.
 
 - Website: {{website}}
 - Assessed service and scope: {{member_scope}}

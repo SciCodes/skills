@@ -24,7 +24,7 @@
     "status": "pinned"
   },
   "skill_version": "0.1.0",
-  "rubric_version": "0.1.0-draft",
+  "rubric_version": "0.2.0-draft",
   "model": "unknown",
   "review": {
     "audience": "member_review_draft",

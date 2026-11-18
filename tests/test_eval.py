@@ -44,6 +44,7 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(result, 0)
         method = (evaluation.v.SKILL / "references/method.md").read_text()
         self.assertIn(method, prompt)
+        self.assertIn(evaluation.v.SCORING_PATH.read_text(), prompt)
 
     def test_restricted_canary_is_rejected(self):
         fixture = json.loads(

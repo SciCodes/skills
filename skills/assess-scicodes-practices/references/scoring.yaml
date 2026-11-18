@@ -1,0 +1,75 @@
+# Scored assessments and formal outputs only; guided audits do not load this file.
+# Ordered decision_rules are the sole definition of score decisions.
+# Conditions combine with AND; the first matching rule wins.
+# max_met_fraction is an inclusive bound on met / (met + unmet).
+scorecard_alignment:
+  source: S3
+  scale_anchor: Sheet1.B2
+  interpretation: Equally weight the confirmed applicable baseline criteria; confirmed exclusions are
+    omitted. The ordered rules below are the sole definition of score decisions. Counting criteria is
+    an assessor interpretation of the scorecard, not a source requirement; disclose applicability choices
+    when comparing scores.
+  resolution_limit: 'Small criterion sets cannot produce every score: BP5 has two criteria, so complete
+    applicable findings can yield only 0, 2, or 4. Criterion grouping affects score resolution.'
+decision_rules:
+  - id: R1
+    result: invalid
+    when:
+      structure_valid: false
+  - id: R2
+    result: undetermined
+    when:
+      min:
+        unknown: 1
+  - id: R3
+    result: not_applicable
+    when:
+      equals_total:
+        - not_applicable
+  - id: R4
+    result: score_0
+    when:
+      exact:
+        met: 0
+      min:
+        unmet: 1
+  - id: R5
+    result: score_4
+    when:
+      exact:
+        unmet: 0
+      min:
+        met: 1
+  - id: R6
+    result: score_1
+    when:
+      min:
+        met: 1
+      max_met_fraction: 0.25
+  - id: R7
+    result: score_2
+    when:
+      min:
+        met: 1
+      max_met_fraction: 0.5
+  - id: R8
+    result: score_3
+    when:
+      min:
+        met: 1
+        unmet: 1
+  - id: R9
+    result: invalid
+    when:
+      otherwise: true
+results:
+  score_0: Best practice has not been implemented in any form
+  score_1: Have implemented the best practice, but it needs improvement/meets up to 25% of the recommended
+    guidance
+  score_2: Have implemented the best practice, and it meets up to half of the recommended guidance
+  score_3: Have implemented the best practice, and it meets more than half but not all of the recommended
+    guidance
+  score_4: Have implemented the best practice, and it meets all of the recommended guidance
+  not_applicable: Not applicable to the resource
+  undetermined: Evidence or baseline uncertainty prevents a score.
+  invalid: Structure or coverage failure, or no rule matched.

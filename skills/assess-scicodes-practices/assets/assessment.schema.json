@@ -105,7 +105,7 @@
         "properties": {
           "criterion_id": {"type": "string"},
           "outcome": {"enum": ["met", "unmet", "unknown", "not_applicable"]},
-          "reason": {"enum": ["applicability_unconfirmed", "not_found_after_search", "evidence_inaccessible", "evidence_restricted", "baseline_unresolved"]},
+          "reason": {"enum": ["applicability_unconfirmed", "not_found_after_search", "evidence_inaccessible", "baseline_unresolved"]},
           "evidence_ids": {"type": "array", "items": {"type": "string", "pattern": "^E[0-9]+$"}},
           "note": {"type": "string"},
           "member_confirmation_requested": {"type": "boolean"},

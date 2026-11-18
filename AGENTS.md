@@ -3,7 +3,7 @@
 - Run `make check` before committing. Make targets create `.venv` and install
   development dependencies automatically; no activation is needed.
 - Score logic lives only in
-  `skills/assess-scicodes-practices/references/rubric.yaml` (`decision_rules`).
+  `skills/assess-scicodes-practices/references/scoring.yaml` (`decision_rules`).
   Do not duplicate it in code, templates, or docs; `scripts/validate.py`
   interprets the rules.
 - Never write quotations, anchors, criteria, or 2023 historical values that were

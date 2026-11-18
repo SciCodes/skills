@@ -7,7 +7,7 @@ Usage:
 
 Checks structure and consistency only. Passing does not establish that the
 underlying findings are correct. Score decisions come from the ordered rules in
-rubric.yaml; this module only interprets them.
+scoring.yaml; this module only interprets them.
 """
 
 import json
@@ -23,6 +23,7 @@ from jsonschema.exceptions import SchemaError
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "assess-scicodes-practices"
 RUBRIC_PATH = SKILL / "references" / "rubric.yaml"
+SCORING_PATH = SKILL / "references" / "scoring.yaml"
 SCHEMA_PATH = SKILL / "assets" / "assessment.schema.json"
 OUTCOMES = ("met", "unmet", "unknown", "not_applicable")
 CONDITION_KEYS = {
@@ -35,9 +36,17 @@ CONDITION_KEYS = {
 }
 
 
-def load_rubric(path=RUBRIC_PATH):
+def load_rubric(path=RUBRIC_PATH, *, scored=True):
+    """Load the checklist and, for formal validation, its sibling score rules."""
     with open(path, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)
+        rubric = yaml.safe_load(fh)
+    if scored and isinstance(rubric, dict):
+        with open(Path(path).with_name("scoring.yaml"), encoding="utf-8") as fh:
+            scoring = yaml.safe_load(fh)
+        # Keep score configuration from overwriting the checklist or baseline.
+        for key in ("scorecard_alignment", "decision_rules", "results"):
+            rubric[key] = scoring.get(key) if isinstance(scoring, dict) else None
+    return rubric
 
 
 def load_schema(path=SCHEMA_PATH):
@@ -50,6 +59,12 @@ def check_rubric(rubric):
     if not isinstance(rubric, dict):
         return ["rubric must be an object"]
     errors = []
+    defaults = rubric.get("defaults", {})
+    groups = rubric.get("applicability_groups", {})
+    if not isinstance(defaults, dict) or not isinstance(groups, dict):
+        return ["defaults and applicability_groups must be objects"]
+    if any(not isinstance(text, str) or not text.strip() for text in groups.values()):
+        errors.append("applicability_groups must contain nonempty guidance strings")
     practices = rubric.get("practices")
     if not isinstance(practices, list) or not practices:
         return ["rubric practices must be a nonempty list"]
@@ -71,6 +86,7 @@ def check_rubric(rubric):
             if not isinstance(crit, dict):
                 errors.append(f"practice {pid}: criterion must be an object")
                 continue
+            crit = {**defaults, **crit}
             cid = crit.get("id")
             if not isinstance(cid, str) or not re.fullmatch(
                 re.escape(pid) + r"\.[0-9]+", cid
@@ -80,6 +96,13 @@ def check_rubric(rubric):
             if cid in seen:
                 errors.append(f"duplicate criterion id {cid}")
             seen.add(cid)
+            group = crit.get("applies_to")
+            if group is not None and (
+                not isinstance(group, str) or group not in groups
+            ):
+                errors.append(
+                    f"criterion {cid} has unknown applicability group {group!r}"
+                )
             if crit.get("source_status") not in ("verified", "unresolved"):
                 errors.append(f"criterion {cid} has invalid source_status")
             if crit.get("source_status") == "verified" and not crit.get(
@@ -288,7 +311,7 @@ def validate_assessment(assessment, rubric, schema=None):
     for practice in rubric["practices"]:
         for crit in practice["criteria"]:
             crit_to_practice[crit["id"]] = practice["id"]
-            crit_meta[crit["id"]] = crit
+            crit_meta[crit["id"]] = {**rubric.get("defaults", {}), **crit}
     practice_ids = [p["id"] for p in rubric["practices"]]
 
     errors = _check_provenance(assessment, rubric)
@@ -482,7 +505,12 @@ def check_skill():
     for link in re.findall(r"\]\(([^)#]+)\)", text):
         if not link.startswith(("http://", "https://")) and not (SKILL / link).exists():
             errors.append(f"SKILL.md: broken reference {link}")
-    for name in ("rubric.yaml", "method.md", "assessment-2023-crosswalk.md"):
+    for name in (
+        "rubric.yaml",
+        "scoring.yaml",
+        "method.md",
+        "assessment-2023-crosswalk.md",
+    ):
         if f"references/{name}" not in text:
             errors.append(f"SKILL.md: does not link references/{name}")
     for name in ("report.md", "checklist.md", "assessment.schema.json"):

@@ -1,6 +1,6 @@
 # Method
 
-Evidence collection, verification, prioritization, output handling, and calibration. Criteria and score rules live only in [rubric.yaml](rubric.yaml).
+Evidence collection, verification, prioritization, output handling, and calibration. Criteria live in [rubric.yaml](rubric.yaml); scored runs additionally load [scoring.yaml](scoring.yaml).
 
 ## Resolve resource and scope
 
@@ -24,7 +24,7 @@ Record material access limitations (login walls, robots exclusions, timeouts, bl
 
 ## Using the published baseline
 
-Read `criterion_policy` and each criterion's interpretation and applicability guidance in the rubric. The supplied 2022 paper is the pinned edition; page anchors refer to its printed PDF pagination. The paper is non-prescriptive: named resources and technologies illustrate approaches, rather than imposing specific tools, licenses, or preservation arrangements. Its policy-disclosure criteria generally assess what the resource states, not whether the promised behavior has been independently demonstrated. Keep that distinction in the report.
+Read `criterion_policy` and `defaults` first. Each item inherits the defaults; `applies_to` selects a named applicability group and item-specific guidance refines it. The pinned edition is the 2022 paper; source anchors identify section headings and bullets or paragraph beginnings in either HTML or PDF. The paper is non-prescriptive: named resources and technologies illustrate approaches, rather than imposing specific tools, licenses, or preservation arrangements. Its policy-disclosure criteria generally assess what the resource states, not whether the promised behavior has been independently demonstrated. Keep that distinction in the report.
 
 ## Evidence distinctions
 
@@ -44,7 +44,8 @@ A statement alone supports "published", not "implemented", unless the criterion 
 - Not found after bounded search: `unknown` with reason `not_found_after_search` and a member-confirmation request. It is not proof of noncompliance.
 - Provisional exclusion: `unknown` with reason `applicability_unconfirmed`.
 - `not_applicable` needs a documented basis and member confirmation recording who confirmed and when.
-- Criteria whose `source_status` in the rubric is `unresolved` stay `unknown` with reason `baseline_unresolved`.
+- An explicit `source_status: unresolved` override stays `unknown` with reason `baseline_unresolved`. Verified is the shared default.
+- Use `evidence_inaccessible` when necessary evidence cannot be inspected, including restricted evidence you are not authorized to access. Evidence you can inspect still retains its visibility and provenance labels.
 
 ## Restricted evidence
 

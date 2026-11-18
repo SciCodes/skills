@@ -58,8 +58,9 @@ source-dependent judgments remain pending. Never infer unread recommendations.
 Use the existing [versioned rubric](https://github.com/SciCodes/skills/blob/main/skills/assess-scicodes-practices/references/rubric.yaml)
 as the canonical working checklist: preserve its criterion IDs, grouping,
 interpretations, applicability guidance, and optional-item distinction.
-Use its criteria and applicability to assign the outcomes below; ignore scoring
-levels and weights unless I request a scored assessment.
+Apply its shared defaults and named applicability groups before item-specific
+guidance. Use the criteria to assign the outcomes below; load the separate
+`scoring.yaml` only if I request scores or formal assessment artifacts.
 Record the commit SHA if the fetch tool exposes it; otherwise record
 `rubric_version` and the access date and mark the revision `unpinned`. Record
 an unavailable date as unknown. Label member-supplied copies “supplied by member,
@@ -91,7 +92,12 @@ conflicts remain unresolved. Record the agreed source set and any transitions.
 
 Use outcomes `met`, `unmet`, `unknown`, and `not_applicable`. Missing evidence
 means `unknown`; `unmet` requires affirmative evidence of an unmet applicable
-recommendation. Track progress separately as `not_started`, `in_progress`, or
+recommendation. For grouped criteria, preserve supported and missing parts in
+the rationale even when the outcome remains unknown or unmet. For items
+that ask the resource to consider an approach, accept documented consideration
+or an explained alternative without requiring adoption.
+
+Track progress separately as `not_started`, `in_progress`, or
 `reviewed`. Set touched items to in_progress while discussing them. At the end
 of a practice, mark every item touched in it reviewed, even if still unknown;
 untouched items stay not_started. Initialize all baseline items as
@@ -131,7 +137,7 @@ persistence. Save a file too if requested and available.
 
 Include:
 
-- Prompt version `0.5-draft`; paper edition; checklist `rubric_version`, commit
+- Prompt version `0.6-draft`; paper edition; checklist `rubric_version`, commit
   if exposed, otherwise access date and `unpinned`, or “supplied by member,
   unverified”; included addenda and source conflicts.
 - Resource URL, scope/functions, goals and constraints; one “generated with
@@ -178,7 +184,8 @@ checkpoint. Do not invent scores.
 For requested scores or formal artifacts, load `SKILL.md`, `references/method.md`,
 the report/checklist templates, and assessment schema matching the recorded
 rubric. If that version is unavailable, explain and agree a version to use.
-Follow the skill's complete rubric coverage, ordered `decision_rules`,
+Load `references/scoring.yaml` from the same recorded revision. Follow the
+skill's complete rubric coverage and the scoring file's ordered `decision_rules`,
 verification and output procedures; run its validator if available and state
 whether it ran. Structural validation does not verify findings. Keep addendum
 results outside scores unless that rubric covers them. For historical comparisons,

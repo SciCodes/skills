@@ -6,9 +6,9 @@ Agent skills for SciCodes member support.
 
 Helps research software registries and repositories assess adoption of published SciCodes best practices and produce an evidence-based report, an adoption checklist, and a structured JSON assessment (all member-review drafts). It is not a certification or ranking system, and it does not implement changes.
 
-**Status: experimental.** Rubric `0.1.0-draft` contains 52 source-backed recommendations across nine practices, paraphrased from Garijo et al. (2022), *Nine best practices for research software registries and repositories*, PeerJ Computer Science 8:e1023. Each criterion has a PDF page/section anchor, an assessor interpretation, and applicability guidance. Four optional enhancements remain outside baseline counts. Criterion grouping and applicability remain assessment interpretations pending SciCodes review; this is not certification.
+**Status: experimental.** Rubric `0.2.0-draft` contains 52 source-backed recommendations across nine practices, paraphrased from Garijo et al. (2022), *Nine best practices for research software registries and repositories*, PeerJ Computer Science 8:e1023. Each criterion has an HTML/PDF section anchor and an assessor interpretation. Shared defaults and named groups supply applicability guidance, with item-specific exceptions. Four optional enhancements remain outside baseline counts. Criterion grouping and applicability remain assessment interpretations pending SciCodes review; this is not certification.
 
-New assessments use the supplied tracking scorecard’s 0–4 scale plus N/A, with `undetermined` for missing evidence or unresolved criteria. The historical crosswalk verifies the headings and records comparison limits from the supplied ODS export.
+New assessments use the supplied tracking scorecard’s 0–4 scale plus N/A, with `undetermined` for missing evidence or unresolved criteria. The historical crosswalk verifies the headings and records comparison limits from the supplied ODS export. Qualitative guided audits load the compact checklist; scored runs additionally load `references/scoring.yaml` from the same revision.
 
 ### Invocation
 
@@ -100,7 +100,7 @@ The validator checks reported verification samples using numeric evidence-ID ord
 
 `make validate` checks skill frontmatter and reference paths, rubric and schema validity, fixture validation, and the score boundary tests. The fixture in `tests/fixtures/` is fictional and uses reserved domains.
 
-`make eval` supplies the skill, rubric, method, schema, and fixed fictional evidence to a model wrapper over stdin. It checks JSON output only; it does not test live browsing or report and checklist generation. An end-to-end assessment with human review is still needed before claiming that URL-to-assessment behavior is validated.
+`make eval` supplies the skill, rubric, scoring rules, method, schema, and fixed fictional evidence to a model wrapper over stdin. It checks JSON output only; it does not test live browsing or report and checklist generation. An end-to-end assessment with human review is still needed before claiming that URL-to-assessment behavior is validated.
 
 ## Sources and licensing
 
@@ -110,6 +110,6 @@ Original contributions are under the Apache License 2.0 (the existing `LICENSE`)
 - Selected published baseline: Garijo et al. (2022), <https://doi.org/10.7717/peerj-cs.1023>
 - 2023 self-assessment: <https://docs.google.com/spreadsheets/d/1Ud2qsplv_17AjXKox7azES-L7LTqzj5rXaSpEaFAIjw/edit?gid=0#gid=0>
 
-The supplied `peerj-cs-08-1023.pdf` has been read and pinned by publication date, DOI, and SHA-256 in the rubric.
+The published baseline is pinned by DOI and publication date. Its section, bullet, and paragraph anchors work in both HTML and PDF.
 
 A user-supplied `2023-9 Best Practices Self Assessment.ods` export has been read; its provenance and historical comparison limits are recorded in `skills/assess-scicodes-practices/references/assessment-2023-crosswalk.md`.

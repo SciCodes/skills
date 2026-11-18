@@ -7,6 +7,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,6 +17,56 @@ import validate as v  # noqa: E402
 FIXTURE = ROOT / "tests" / "fixtures" / "fictional-assessment.json"
 RUBRIC = v.load_rubric()
 RULES = RUBRIC["decision_rules"]
+
+
+class RubricLoading(unittest.TestCase):
+    def test_guided_checklist_loads_without_scoring_file(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "rubric.yaml"
+            path.write_text(v.RUBRIC_PATH.read_text())
+            checklist = v.load_rubric(path, scored=False)
+        self.assertEqual(len(checklist["practices"]), 9)
+        self.assertNotIn("decision_rules", checklist)
+        self.assertNotIn("results", checklist)
+        self.assertIn("decision_rules", v.load_rubric())
+
+    def test_default_source_status_requires_anchors(self):
+        rubric = copy.deepcopy(RUBRIC)
+        criterion = rubric["practices"][0]["criteria"][0]
+        self.assertNotIn("source_status", criterion)
+        del criterion["source_anchor"]
+        self.assertTrue(
+            any("needs a source_anchor" in e for e in v.check_rubric(rubric))
+        )
+
+    def test_item_can_override_source_default(self):
+        rubric = copy.deepcopy(RUBRIC)
+        criterion = rubric["practices"][0]["criteria"][0]
+        criterion["source_status"] = "unresolved"
+        assessment = json.loads(FIXTURE.read_text())
+        finding = next(
+            f for f in assessment["findings"] if f["criterion_id"] == criterion["id"]
+        )
+        self.assertTrue(
+            any(
+                "unresolved criterion" in e
+                for e in v.validate_assessment(assessment, rubric)
+            )
+        )
+        finding["reason"] = "baseline_unresolved"
+        self.assertEqual(v.validate_assessment(assessment, rubric), [])
+
+    def test_named_applicability_groups_are_validated(self):
+        rubric = copy.deepcopy(RUBRIC)
+        criterion = rubric["practices"][0]["criteria"][0]
+        criterion["applies_to"] = "contribution_workflow"
+        self.assertEqual(v.check_rubric(rubric), [])
+        for group in ("misspelled_group", []):
+            criterion["applies_to"] = group
+            with self.subTest(group=group):
+                self.assertTrue(
+                    any("applicability group" in e for e in v.check_rubric(rubric))
+                )
 
 
 def test_rubric(n):

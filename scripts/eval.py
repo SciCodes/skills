@@ -33,6 +33,8 @@ def main():
         (v.SKILL / "SKILL.md").read_text(encoding="utf-8")
         + "\n\nRubric:\n"
         + v.RUBRIC_PATH.read_text(encoding="utf-8")
+        + "\n\nScoring:\n"
+        + v.SCORING_PATH.read_text(encoding="utf-8")
         + "\n\nMethod:\n"
         + (v.SKILL / "references" / "method.md").read_text(encoding="utf-8")
         + "\n\nSchema:\n"
